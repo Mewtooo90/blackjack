@@ -124,6 +124,7 @@ async fn main() {
         list_house.clear();
         list_player.clear();
         btn_deal.enabled = true;
+        btn_stand.enabled = true;
     
 
      }
