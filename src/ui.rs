@@ -13,3 +13,5 @@ pub mod grid;
 // Add modules below
 pub mod listview;
 pub mod text_button;
+pub mod grid;
+   pub mod label;
