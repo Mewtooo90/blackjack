@@ -29,15 +29,15 @@ fn window_conf() -> Conf {
 
 #[macroquad::main(window_conf)]
 async fn main() {
-    let items = vec!["Item 1".to_string(), "Item 2".to_string()];
+    let mut items = vec!["Item 1".to_string(), "Item 2".to_string()];
     let mut list_player = ListView::new(&items, 200.0, 150.0, 50);
 
-    let items = vec!["Item 1".to_string(), "Item 2".to_string()];
+    let mut items = vec!["Item 1".to_string(), "Item 2".to_string()];
     let mut list_house = ListView::new(&items, 400.0, 150.0, 50);
 
     let btn_exit =     TextButton::new(675.0, 25.0, 100.0, 100.0, "X", RED, RED, 30);
 
-    let btn_deal =     TextButton::new(100.0, 600.0, 200.0, 60.0, "Deal", BLUE, DARKBLUE, 30);
+    let mut btn_deal = TextButton::new(100.0, 600.0, 200.0, 60.0, "Deal", BLUE, DARKBLUE, 30);
 
      let btn_hit =     TextButton::new(300.0, 660.0, 200.0, 60.0, "Hit", BLUE, DARKBLUE, 30);
 
@@ -46,6 +46,9 @@ async fn main() {
      let btn_restart = TextButton::new(500.0, 600.0, 200.0, 60.0, "restart", BLUE, DARKBLUE, 30);
 
      let btn_bet =     TextButton::new(100.0, 660.0, 200.0, 60.0, "Bet", BLUE, DARKBLUE, 30);
+     
+     
+
 
      let mut lbl_money = Label::new("Money:", 50.0, 100.0, 20);
      lbl_money.with_border(BLACK, 2.0);
@@ -75,36 +78,53 @@ async fn main() {
         break;
        }
 
-      
-      if btn_deal.click() {
+     if btn_deal.click() {
     player_cards.clear();
     house_cards.clear();
 
+    let mut player_items = Vec::new();
+    let mut house_items = Vec::new();
+
     for _ in 0..2 {
-        player_cards.push(rand::gen_range(1, 11));
-        house_cards.push(rand::gen_range(1, 11));
+        let player_card = rand::gen_range(1, 10);
+        let house_card = rand::gen_range(1, 10);
+
+        player_cards.push(player_card);
+        house_cards.push(house_card);
+
+        player_items.push(player_card.to_string());
+        house_items.push(house_card.to_string());
+        btn_deal.enabled = false;
     }
 
-    list_house.set_items(house_cards);
-    list_player.set_items(player_cards);
-     }
+    list_player = ListView::new(&player_items, 400.0, 150.0, 50);
+    list_house = ListView::new(&house_items, 200.0, 150.0, 50);
+}
 
 
       
 
-      if btn_hit.click() {
-        if btn_hit.click() && !player_cards.is_empty() {
-    player_cards.push(rand::gen_range(1, 11));
-    list_player.set_items(player_cards);
-}
+      if btn_hit.click() && !player_cards.is_empty() {
+    let new_card = rand::gen_range(1, 10);
+    player_cards.push(new_card);
 
-      }
+    let mut player_items = Vec::new();
+    for card in &player_cards {
+        player_items.push(card.to_string());
+    }
+
+    list_player = ListView::new(&player_items, 400.0, 150.0, 50);
+}
 
       if btn_stand.click() {
 
       }
 
      if btn_restart.click() {
+        list_house.clear();
+        list_player.clear();
+        btn_deal.enabled = true;
+    
 
      }
     
