@@ -47,8 +47,8 @@ async fn main() {
 
     let btn_bet = TextButton::new(100.0, 660.0, 200.0, 60.0, "Bet", BLUE, DARKBLUE, 30);
 
-    let mut lbl_money = Label::new("Money:", 50.0, 100.0, 20);
-    lbl_money.with_border(BLACK, 2.0);
+    let mut lbl_win = Label::new("Money:", 50.0, 100.0, 20);
+    lbl_win.with_border(BLACK, 2.0);
 
     let mut lbl_player = Label::new("Player", 400.0, 100.0, 40);
     lbl_player.with_border(BLACK, 2.0);
@@ -130,6 +130,8 @@ async fn main() {
         if btn_restart.click() {
             list_house.clear();
             list_player.clear();
+            player_items.clear();
+            house_items.clear();
             btn_deal.enabled = true;
             btn_stand.enabled = true;
         }
@@ -137,7 +139,7 @@ async fn main() {
         if btn_bet.click() {}
 
         lbl_house.draw();
-        lbl_money.draw();
+        lbl_win.draw();
         lbl_player.draw();
 
         list_player.draw();
