@@ -45,9 +45,9 @@ async fn main() {
 
     let btn_restart = TextButton::new(500.0, 600.0, 200.0, 60.0, "restart", BLUE, DARKBLUE, 30);
 
-    let btn_bet = TextButton::new(100.0, 660.0, 200.0, 60.0, "Bet", BLUE, DARKBLUE, 30);
+    //let btn_bet = TextButton::new(100.0, 660.0, 200.0, 60.0, "Bet", BLUE, DARKBLUE, 30);
 
-    let mut lbl_win = Label::new("Money:", 50.0, 100.0, 20);
+    let mut lbl_win = Label::new("winner:", 50.0, 100.0, 30);
     lbl_win.with_border(BLACK, 2.0);
 
     let mut lbl_player = Label::new("Player", 400.0, 100.0, 40);
@@ -60,6 +60,20 @@ async fn main() {
 
     let mut player_cards: Vec<i32> = Vec::new();
     let mut house_cards: Vec<i32> = Vec::new();
+
+    let player_total: i32 = player_cards.iter().sum();
+let house_total: i32 = house_cards.iter().sum();
+
+if player_total > 21 {
+   lbl_win.set_text("House wins!");
+} else if house_total > 21 {
+    lbl_win.set_text("Player wins!");
+} else if player_total > house_total {
+    lbl_win.set_text("Player wins!");
+} else if house_total > player_total {
+    lbl_win.set_text("House wins!");
+} 
+
     let mut player_items: Vec<String> = Vec::new();
     let mut house_items: Vec<String> = Vec::new();
 
@@ -136,7 +150,7 @@ async fn main() {
             btn_stand.enabled = true;
         }
 
-        if btn_bet.click() {}
+        // if btn_bet.click() {}
 
         lbl_house.draw();
         lbl_win.draw();
