@@ -29,10 +29,10 @@ fn window_conf() -> Conf {
 
 #[macroquad::main(window_conf)]
 async fn main() {
-    let mut items = vec!["Item 1".to_string(), "Item 2".to_string()];
+    let mut items = vec!["".to_string(), "".to_string()];
     let mut list_player = ListView::new(&items, 200.0, 150.0, 50);
 
-    let mut items = vec!["Item 1".to_string(), "Item 2".to_string()];
+    let mut items = vec!["".to_string(), "".to_string()];
     let mut list_house = ListView::new(&items, 400.0, 150.0, 50);
 
     let btn_exit = TextButton::new(675.0, 25.0, 100.0, 100.0, "X", RED, RED, 30);
