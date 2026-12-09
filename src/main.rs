@@ -45,7 +45,7 @@ async fn main() {
 
     let btn_restart = TextButton::new(500.0, 600.0, 200.0, 60.0, "restart", BLUE, DARKBLUE, 30);
 
-    //let btn_bet = TextButton::new(100.0, 660.0, 200.0, 60.0, "Bet", BLUE, DARKBLUE, 30);
+    let mut btn_bet = TextButton::new(100.0, 660.0, 200.0, 60.0, "Bet", BLUE, DARKBLUE, 30);
 
     let mut lbl_win = Label::new("winner:", 50.0, 100.0, 30);
     lbl_win.with_border(BLACK, 2.0);
@@ -56,23 +56,18 @@ async fn main() {
     let mut lbl_house = Label::new("House", 200.0, 100.0, 40);
     lbl_house.with_border(BLACK, 2.0);
 
+
+    let mut lbl_money = Label::new("money: 100$", 300.0, 600.0, 40);
+    lbl_house.with_border(BLACK, 2.0);
     rand::srand(date::now() as u64);
 
     let mut player_cards: Vec<i32> = Vec::new();
     let mut house_cards: Vec<i32> = Vec::new();
 
     let player_total: i32 = player_cards.iter().sum();
-let house_total: i32 = house_cards.iter().sum();
-
-if player_total > 21 {
-   lbl_win.set_text("House wins!");
-} else if house_total > 21 {
-    lbl_win.set_text("Player wins!");
-} else if player_total > house_total {
-    lbl_win.set_text("Player wins!");
-} else if house_total > player_total {
-    lbl_win.set_text("House wins!");
-} 
+    let house_total: i32 = house_cards.iter().sum();
+    let mut money = 100;
+    let mut bet = 10;
 
     let mut player_items: Vec<String> = Vec::new();
     let mut house_items: Vec<String> = Vec::new();
@@ -91,29 +86,46 @@ if player_total > 21 {
             btn_hit.enabled = false;
         }
 
-        if btn_deal.click() {
-            player_cards.clear();
-            house_cards.clear();
+        
+         lbl_money.set_text(&format!("Money: ${}", money));
+        let player_total: i32 = player_cards.iter().sum();
+let house_total: i32 = house_cards.iter().sum();
 
-            for _ in 0..2 {
-                let player_card = rand::gen_range(1, 10);
+lbl_player.set_text(&format!("Player: {}", player_total));
+lbl_house.set_text(&format!("House: {}", house_total));
 
-                player_cards.push(player_card);
 
-                player_items.push(player_card.to_string());
 
-                btn_deal.enabled = false;
-            }
+if btn_deal.click() {
 
-            for dealer in 0..1 {
-                let dealer_card = rand::gen_range(1, 10);
-                house_cards.push(dealer_card);
-                house_items.push(dealer_card.to_string());
-                list_player = ListView::new(&player_items, 400.0, 150.0, 50);
-                list_house = ListView::new(&house_items, 200.0, 150.0, 50);
-                list_house.add_item("[]");
-            }
+    if money >= bet {
+        money -= bet;
+
+        player_cards.clear();
+        house_cards.clear();
+
+        for _ in 0..2 {
+            let player_card = rand::gen_range(1, 10);
+            player_cards.push(player_card);
+            player_items.push(player_card.to_string());
         }
+
+        for dealer in 0..1 {
+            let dealer_card = rand::gen_range(1, 10);
+            house_cards.push(dealer_card);
+            house_items.push(dealer_card.to_string());
+
+            list_player = ListView::new(&player_items, 400.0, 150.0, 50);
+            list_house = ListView::new(&house_items, 200.0, 150.0, 50);
+            list_house.add_item("[]");
+        }
+
+        btn_deal.enabled = false;
+
+    } else {
+        lbl_win.set_text("Not enough money!");
+    }
+}
 
         if btn_hit.click() && !player_cards.is_empty() {
             let new_card = rand::gen_range(1, 10);
@@ -127,19 +139,30 @@ if player_total > 21 {
             list_player = ListView::new(&player_items, 400.0, 150.0, 50);
         }
 
-        if btn_stand.click() {
-            if house_cards.is_empty() {
-                list_house.remove_item(house_cards.len() - 1);
-            }
+       if btn_stand.click() {
 
-            for stand in 0..1 {
-                let dealer_card = rand::gen_range(1, 10);
-                house_cards.push(dealer_card);
-                house_items.push(dealer_card.to_string());
-                list_player = ListView::new(&player_items, 400.0, 150.0, 50);
-                list_house = ListView::new(&house_items, 200.0, 150.0, 50);
-            }
-            btn_stand.enabled = false;
+    for stand in 0..1 {
+        let dealer_card = rand::gen_range(1, 10);
+        house_cards.push(dealer_card);
+        house_items.push(dealer_card.to_string());
+
+        list_house = ListView::new(&house_items, 200.0, 150.0, 50);
+    }
+
+    let house_total: i32 = house_cards.iter().sum();
+
+    if player_total > house_total {
+        lbl_win.set_text("Player wins!");
+    }
+    if house_total > player_total {
+        lbl_win.set_text("House wins!");
+    }
+    if house_total == player_total {
+        lbl_win.set_text("Draw!");
+    }
+
+    btn_stand.enabled = false;
+
         }
         if btn_restart.click() {
             list_house.clear();
@@ -148,9 +171,17 @@ if player_total > 21 {
             house_items.clear();
             btn_deal.enabled = true;
             btn_stand.enabled = true;
+            lbl_win.set_text("winner:");
         }
 
-        // if btn_bet.click() {}
+        if player_total > 21 {
+            lbl_win.set_text("House wins!");
+        }
+        if house_total > 21 {
+            lbl_win.set_text("Player wins!");
+        }
+
+        if btn_bet.click() {}
 
         lbl_house.draw();
         lbl_win.draw();
@@ -158,6 +189,10 @@ if player_total > 21 {
 
         list_player.draw();
         list_house.draw();
+        lbl_house.draw();
+        lbl_player.draw();
+        lbl_win.draw();
+        lbl_money.draw();
 
         next_frame().await;
     }
